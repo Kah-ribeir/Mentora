@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar - Mentora</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+  <div class="bg-white shadow-lg rounded-2xl w-full max-w-md p-8">
+    <h1 class="text-3xl font-bold text-center text-blue-600 mb-6">Mentora</h1>
+    <h2 class="text-xl font-semibold text-gray-700 mb-4 text-center">Entrar na sua conta</h2>
+
+    <form id="loginForm" class="space-y-4">
+      <div>
+        <label for="email" class="block text-gray-600 mb-1">E-mail</label>
+        <input type="email" id="email" name="email" required
+          class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+
+      <div>
+        <label for="senha" class="block text-gray-600 mb-1">Senha</label>
+        <input type="password" id="senha" name="senha" required
+          class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+
+      <div class="flex justify-end">
+        <a href="#" class="text-sm text-blue-600 hover:underline">Esqueci minha senha</a>
+      </div>
+
+      <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition">
+        Entrar
+      </button>
+    </form>
+
+    <div class="flex items-center my-6">
+      <hr class="flex-1 border-gray-300">
+      <span class="px-2 text-gray-400">ou</span>
+      <hr class="flex-1 border-gray-300">
+    </div>
+
+    <button class="w-full flex items-center justify-center gap-2 border py-3 rounded-lg hover:bg-gray-50 transition">
+      <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="w-5 h-5">
+      Entrar com Google
+    </button>
+
+    <p class="text-center text-gray-600 mt-6">
+      Não tem conta? <a href="cadastrar.html" class="text-blue-600 font-semibold hover:underline">Cadastre-se</a>
+    </p>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const senha = document.getElementById("senha").value.trim();
+
+      // Recupera usuários salvos no localStorage
+      const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+
+      // Verifica se o usuário existe e a senha confere
+      const usuarioValido = usuarios.find(user => user.email === email && user.senha === senha);
+
+      if (usuarioValido) {
+        alert("Login realizado com sucesso!");
+        localStorage.setItem("usuarioLogado", JSON.stringify(usuarioValido)); // salva o login atual
+        window.location.href = "index.html"; // redireciona
+      } else {
+        alert("E-mail ou senha incorretos!");
+      }
+    });
+  </script>
+
+</body>
+</html>

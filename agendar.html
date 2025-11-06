@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendar Mentoria</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container menu-flex">
+    <div class="logo-area">
+      <img src="img/logo.jpg" alt="Logo Mentora">
+      <h1>Mentora</h1>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="categorias.html">Categorias</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+    <button class="btn" onclick="window.location.href='login.html'">Entrar</button>
+  </div>
+</header>
+
+<section class="container form-container">
+  <h2>Agendar Mentoria com <span>AerospaceBR</span></h2>
+  <p class="sub-text">Preencha os dados abaixo para solicitar o agendamento da sua sessão.</p>
+
+  <form id="agendarForm" class="form-agendar">
+
+    <label>Nome Completo:</label>
+    <input type="text" id="nome" placeholder="Digite seu nome" required>
+
+    <label>E-mail:</label>
+    <input type="email" id="email" placeholder="Digite seu email" required>
+
+    <label>Data da Sessão:</label>
+    <input type="date" id="data" required>
+
+    <label>Horário Preferido:</label>
+    <input type="time" id="horario" required>
+
+    <label>Mensagem (opcional):</label>
+    <textarea id="mensagem" placeholder="Fale um pouco sobre o que deseja trabalhar..."></textarea>
+
+    <button type="submit" class="btn-card">Enviar Solicitação</button>
+  </form>
+</section>
+
+<footer class="footer">
+  <p>© 2025 Mentora - Todos os direitos reservados.</p>
+</footer>
+
+<script>
+  document.getElementById("agendarForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const nome = document.getElementById("nome").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const data = document.getElementById("data").value;
+    const horario = document.getElementById("horario").value;
+    const mensagem = document.getElementById("mensagem").value.trim();
+
+    // Recupera os agendamentos já existentes
+    const agendamentos = JSON.parse(localStorage.getItem("agendamentos")) || [];
+
+    // Cria um novo agendamento
+    const novoAgendamento = {
+      nome,
+      email,
+      data,
+      horario,
+      mensagem,
+      empresa: "AerospaceBR",
+      criadoEm: new Date().toLocaleString("pt-BR")
+    };
+
+    // Adiciona e salva no localStorage
+    agendamentos.push(novoAgendamento);
+    localStorage.setItem("agendamentos", JSON.stringify(agendamentos));
+
+    alert("Solicitação enviada com sucesso!");
+    document.getElementById("agendarForm").reset();
+
+    // Redireciona para a página de exibição
+    window.location.href = "agendamentos.html";
+  });
+</script>
+
+</body>
+</html>
