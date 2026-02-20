@@ -79,8 +79,8 @@ nav a:hover {
 
 /* Cards */
 .mentores {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  justify-content: center;
   gap: 25px;
   margin-top: 30px;
 }
