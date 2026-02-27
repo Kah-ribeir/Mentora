@@ -3,53 +3,305 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mentora</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>Mentora | Encontre seu Mentor</title>
+  
+  <style>
+    /* Estilos Gerais e Tipografia Elegante */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #f8faff; /* Fundo levemente azulado */
+      color: #333;
+    }
+
+    /* Navbar Refinada */
+    .navbar {
+      background: white;
+      padding: 10px 5%;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .menu-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-area img {
+      width: 35px;
+      height: 35px;
+      border-radius: 6px;
+    }
+
+    .logo-area h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #2c3e50;
+      margin: 0;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #666;
+      font-weight: 500;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #5188FF;
+    }
+
+    .btn {
+      background: #5188FF;
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #3a6edb;
+      box-shadow: 0 4px 10px rgba(81, 136, 255, 0.3);
+    }
+
+    /* Banner "Chique" com Soft Gradient */
+    .banner {
+      text-align: center;
+      padding: 100px 20px;
+      /* Gradiente sutil que vai do azul claro para o branco/cinza */
+      background: linear-gradient(180deg, #eef4ff 0%, #f8faff 100%);
+      border-bottom: 1px solid rgba(81, 136, 255, 0.1);
+    }
+
+    .banner h2 {
+      font-size: 38px;
+      color: #1a2a4e;
+      margin-bottom: 15px;
+      letter-spacing: -0.5px;
+    }
+
+    .banner p {
+      color: #5c6b89;
+      font-size: 18px;
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+
+    /* Barra de busca moderna */
+    .search-container {
+      position: relative;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .search {
+      width: 100%;
+      padding: 16px 25px;
+      border-radius: 50px;
+      border: 1px solid #d1d9e6;
+      outline: none;
+      font-size: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      transition: 0.3s;
+    }
+
+    .search:focus {
+      border-color: #5188FF;
+      box-shadow: 0 10px 30px rgba(81, 136, 255, 0.15);
+    }
+
+    /* Cards de Mentores Estilo Clean */
+    .mentores {
+      padding: 60px 5%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      border: 1px solid rgba(0,0,0,0.03);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.04);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+    }
+
+    .card img {
+      width: 120px; /* Logo do mentor mais contida */
+      height: auto;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      margin: 10px 0;
+      color: #1a2a4e;
+    }
+
+    .card p {
+      color: #7f8c8d;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .rating {
+      color: #f1c40f;
+      font-size: 14px;
+      display: block;
+      margin-bottom: 15px;
+    }
+
+    .price {
+      font-size: 18px;
+      color: #2c3e50;
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    .btn-card {
+      background: transparent;
+      color: #5188FF;
+      border: 2px solid #5188FF;
+      padding: 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 100%;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .btn-card:hover {
+      background: #5188FF;
+      color: white;
+    }
+
+    /* Footer Clean */
+    .footer {
+      text-align: center;
+      padding: 40px;
+      background: white;
+      border-top: 1px solid #eee;
+      font-size: 14px;
+    }
+
+    /* Usuário logado */
+    .user-area {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .user-area span {
+        font-weight: 500;
+        color: #444;
+    }
+
+    .user-area img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid #5188FF;
+      padding: 2px;
+    }
+  </style>
 </head>
+
 <body>
 
   <header class="navbar">
-    <div class="container menu-flex">
-
+    <div class="menu-flex">
       <div class="logo-area">
-        <img src="img/logo.jpg" alt="Logo Mentora">
+        <img src="img/logo.jpg" alt="Logo">
         <h1>Mentora</h1>
       </div>
 
       <nav>
-        <a href="index.html">Home</a>
+        <a href="#">Home</a>
         <a href="categorias.html">Categorias</a>
         <a href="sobre.html">Sobre</a>
         <a href="contato.html">Contato</a>
       </nav>
 
-      <button class="btn" onclick="window.location.href='login.html'">Entrar</button>
+      <div id="areaUsuario"></div>
     </div>
   </header>
 
   <section class="banner">
     <h2>Encontre a mentoria ideal para você</h2>
-    <p>Especialistas de acordo com preço, avaliação e área de atuação.</p>
-    <input type="text" placeholder="Buscar mentoria..." class="search">
-  </section>
-
-
-  <section class="mentores container">
-
-    <div class="card">
-      <img src="img/consultoria.jpg" alt="Foto mentor">
-      <h3>Bertolacci & Ferceli </h3>
-      <p>Gestão Estratégica</p>
-      <span>⭐⭐⭐⭐☆ (4.5)</span>
-      <p class="preco">R$150 / sessão</p>
-      <button onclick="window.location.href='mentor.html'" class="btn-card">Ver Detalhes</button>
+    <p>Especialistas selecionados para impulsionar sua carreira com excelência.</p>
+    <div class="search-container">
+        <input type="text" placeholder="Qual habilidade você busca hoje?" class="search">
     </div>
-   
   </section>
+
+  <main class="mentores">
+    <div class="card">
+      <img src="img/consultoria.jpg" alt="Mentor">
+      <h3>Bertolacci & Ferceli</h3>
+      <p>Gestão Estratégica</p>
+      <span class="rating">⭐⭐⭐⭐☆ (4.5)</span>
+      <span class="price"><strong>R$150</strong> / sessão</span>
+      <button onclick="window.location.href='mentor.html'" class="btn-card">
+        Ver Detalhes
+      </button>
+    </div>
+
+   
+  </main>
 
   <footer class="footer">
-    <p>© 2025-26 Mentora - Todos os direitos reservados.</p>
+    <p>© 2026 Mentora. Todos os direitos reservados.</p>
   </footer>
+
+  <script>
+    // Seu script original permanece aqui, ele funciona perfeitamente com o novo CSS
+    const areaUsuario = document.getElementById("areaUsuario");
+    const usuario = JSON.parse(localStorage.getItem("usuarioLogado"));
+
+    if (usuario) {
+      const primeiroNome = usuario.nome ? usuario.nome.split(" ")[0] : "Usuário";
+      areaUsuario.innerHTML = `
+        <div class="user-area">
+          <span>Olá, ${primeiroNome} 💙</span>
+          <img src="${usuario.foto || 'img/user.png'}">
+          <button class="btn" onclick="window.location.href='perfil.html'">Perfil</button>
+          <button class="btn" style="background:#eee; color:#666;" onclick="logout()">Sair</button>
+        </div>
+      `;
+    } else {
+      areaUsuario.innerHTML = `<button class="btn" onclick="window.location.href='login.html'">Entrar</button>`;
+    }
+
+    function logout() {
+      localStorage.removeItem("usuarioLogado");
+      location.reload();
+    }
+  </script>
 
 </body>
 </html>

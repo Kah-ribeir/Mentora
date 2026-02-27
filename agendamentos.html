@@ -3,13 +3,165 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agendamentos - Mentora</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>Meus Agendamentos | Mentora</title>
+  <style>
+    /* Base e Tipografia */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f8faff;
+      color: #333;
+    }
+
+    /* Navbar Padrão */
+    .navbar {
+      background: white;
+      padding: 15px 5%;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .menu-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo-area { display: flex; align-items: center; gap: 12px; }
+    .logo-area img { width: 35px; border-radius: 6px; }
+    .logo-area h1 { font-size: 22px; color: #1a2a4e; margin: 0; }
+
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #666;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .btn-login {
+      background: #5188FF;
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* Títulos da Seção */
+    .container {
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    h2 {
+      font-size: 32px;
+      color: #1a2a4e;
+      margin-bottom: 10px;
+    }
+
+    .sub-text {
+      color: #6d7c90;
+      margin-bottom: 40px;
+      font-size: 16px;
+    }
+
+    /* Grid de Agendamentos */
+    .agendamento-lista {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+      gap: 25px;
+    }
+
+    .agendamento-card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+      border: 1px solid rgba(81, 136, 255, 0.08);
+      position: relative;
+      transition: 0.3s;
+    }
+
+    .agendamento-card:hover {
+      transform: translateY(-5px);
+      border-color: #5188FF;
+    }
+
+    .agendamento-card h3 {
+      margin-top: 0;
+      color: #1a2a4e;
+      font-size: 20px;
+      text-transform: capitalize;
+      border-bottom: 2px solid #f0f4ff;
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+    }
+
+    .info-row {
+      display: flex;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .info-label {
+      font-weight: 700;
+      width: 100px;
+      color: #5c6b89;
+    }
+
+    .info-value {
+      flex: 1;
+      color: #1a2a4e;
+    }
+
+    .msg-box {
+      background: #f8faff;
+      padding: 15px;
+      border-radius: 12px;
+      font-style: italic;
+      color: #5c6b89;
+      font-size: 14px;
+      margin-top: 15px;
+    }
+
+    .data-registro {
+      display: block;
+      margin-top: 20px;
+      font-size: 12px;
+      color: #94a3b8;
+      text-align: right;
+    }
+
+    .vazio {
+      text-align: center;
+      padding: 50px;
+      background: #fff;
+      border-radius: 20px;
+      color: #6d7c90;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 40px;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 600px) {
+      .agendamento-lista { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
 
 <header class="navbar">
-  <div class="container menu-flex">
+  <div class="menu-flex">
     <div class="logo-area">
       <img src="img/logo.jpg" alt="Logo Mentora">
       <h1>Mentora</h1>
@@ -20,7 +172,7 @@
       <a href="sobre.html">Sobre</a>
       <a href="contato.html">Contato</a>
     </nav>
-    <button class="btn" onclick="window.location.href='login.html'">Entrar</button>
+ 
   </div>
 </header>
 
@@ -32,28 +184,42 @@
 </section>
 
 <footer class="footer">
-  <p>© 2025 Mentora - Todos os direitos reservados.</p>
+  <p>© 2026 Mentora - Todos os direitos reservados.</p>
 </footer>
 
 <script>
-  // Carrega os agendamentos do localStorage
   const agendamentos = JSON.parse(localStorage.getItem("agendamentos")) || [];
   const lista = document.getElementById("listaAgendamentos");
 
   if (agendamentos.length === 0) {
-    lista.innerHTML = "<p>Nenhum agendamento encontrado.</p>";
+    lista.innerHTML = "<div class='vazio'><p>Nenhum agendamento encontrado.</p></div>";
   } else {
-    agendamentos.forEach(a => {
+    agendamentos.reverse().forEach(a => { // reverse() para mostrar os mais recentes primeiro
       const item = document.createElement("div");
-      item.classList.add("agendamento-item");
+      item.classList.add("agendamento-card");
       item.innerHTML = `
         <h3>${a.nome}</h3>
-        <p><strong>Email:</strong> ${a.email}</p>
-        <p><strong>Data:</strong> ${a.data} às ${a.horario}</p>
-        <p><strong>Mentoria:</strong> ${a.empresa}</p>
-        <p><strong>Mensagem:</strong> ${a.mensagem || "—"}</p>
-        <p class="data-registro"><em>Registrado em: ${a.criadoEm}</em></p>
-        <hr>
+        
+        <div class="info-row">
+          <span class="info-label">Email:</span>
+          <span class="info-value">${a.email}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="info-label">Data:</span>
+          <span class="info-value">${a.data} às ${a.horario}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="info-label">Mentoria:</span>
+          <span class="info-value" style="color:#5188FF; font-weight:bold;">${a.empresa}</span>
+        </div>
+
+        <div class="msg-box">
+          "${a.mensagem || "Nenhuma mensagem enviada."}"
+        </div>
+
+        <span class="data-registro">Registrado em: ${a.criadoEm}</span>
       `;
       lista.appendChild(item);
     });

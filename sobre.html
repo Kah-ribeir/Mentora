@@ -1,66 +1,221 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mentora</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
+    <title>Sobre Nós | Mentora</title>
+    <style>
+        /* Base e Tipografia Elegante */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #f8faff;
+            color: #333;
+            line-height: 1.6;
+        }
 
+        /* Navbar (Padrão das outras páginas) */
+        .navbar {
+            background: white;
+            padding: 15px 5%;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .menu-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-area img { width: 35px; border-radius: 6px; }
+
+        .logo-area h1 { font-size: 22px; color: #1a2a4e; margin: 0; }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: #5188FF; }
+
+        /* Seção Sobre - Estilo Hero */
+        .sobre-hero {
+            background: linear-gradient(180deg, #eef4ff 0%, #f8faff 100%);
+            padding: 100px 5%;
+            text-align: center;
+        }
+
+        .sobre-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .sobre-hero h1 {
+            font-size: 42px;
+            color: #1a2a4e;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .sobre-hero p {
+            font-size: 19px;
+            color: #5c6b89;
+            margin-bottom: 30px;
+        }
+
+        /* Seção de Conteúdo e Valores */
+        .conteudo-detalhado {
+            padding: 80px 5%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .valores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .valor-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            border: 1px solid rgba(81, 136, 255, 0.1);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .valor-card:hover {
+            transform: translateY(-5px);
+            border-color: #5188FF;
+        }
+
+        .valor-card h3 {
+            color: #1a2a4e;
+            font-size: 22px;
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Ícone decorativo sutil (usando emoji ou símbolo) */
+        .valor-card h3::before {
+            content: '✦';
+            color: #5188FF;
+            font-size: 24px;
+        }
+
+        .valor-card p {
+            color: #6d7c90;
+            font-size: 15px;
+        }
+
+        /* Botão Final Chamativo */
+        .cta-container {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .botao-sobre {
+            display: inline-block;
+            background: #5188FF;
+            color: white;
+            text-decoration: none;
+            padding: 16px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 10px 20px rgba(81, 136, 255, 0.2);
+            transition: 0.3s;
+        }
+
+        .botao-sobre:hover {
+            background: #3a6edb;
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(81, 136, 255, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .sobre-hero h1 { font-size: 32px; }
+            .sobre-hero p { font-size: 16px; }
+        }
+    </style>
+</head>
 <body>
 
     <header class="navbar">
-        <div class="container menu-flex">
-
+        <div class="menu-flex">
             <div class="logo-area">
                 <img src="img/logo.jpg" alt="Logo Mentora">
                 <h1>Mentora</h1>
             </div>
-
             <nav>
                 <a href="index.html">Home</a>
                 <a href="categorias.html">Categorias</a>
-                <a href="sobre.html">Sobre</a>
+                <a href="sobre.html" style="color: #5188FF;">Sobre</a>
                 <a href="contato.html">Contato</a>
             </nav>
-
+        </div>
     </header>
 
-    <section class="sobre">
-  <div class="sobre-container">
-    <div class="sobre-texto">
-      <h1>Sobre o Mentora</h1>
-      <p>
-        O <strong>Mentora</strong> nasceu com o propósito de conectar pessoas a mentores 
-        experientes, ajudando cada usuário a alcançar o sucesso profissional e pessoal.  
-        Acreditamos que toda trajetória pode ser transformada quando se tem a orientação certa.
-      </p>
-
-      <p>
-        Aqui, você pode conhecer mentores de diferentes áreas, ler avaliações reais e 
-        escolher o profissional que mais se encaixa no seu perfil.  
-        Nosso objetivo é tornar o processo de aprendizado mais humano, acessível e inspirador.
-      </p>
-
-      <div class="valores">
-        <div>
-          <h3>Missão</h3>
-          <p>Conectar pessoas a mentores que impulsionem seu crescimento e desenvolvimento contínuo.</p>
+    <section class="sobre-hero">
+        <div class="sobre-container">
+            <h1>Nossa História</h1>
+            <p>
+                O <strong>Mentora</strong> nasceu com o propósito de conectar pessoas a mentores 
+                experientes, ajudando cada usuário a alcançar o sucesso profissional e pessoal. 
+                Acreditamos que toda trajetória pode ser transformada quando se tem a orientação certa.
+            </p>
         </div>
-        <div>
-          <h3>Visão</h3>
-          <p>Ser referência em mentoria online, promovendo conexões de valor e histórias de sucesso.</p>
-        </div>
-        <div>
-          <h3>Valores</h3>
-          <p>Empatia, ética, aprendizado, confiança e crescimento mútuo.</p>
-        </div>
-      </div>
+    </section>
 
-      <a href="categorias.html" class="botao-sobre">Encontre seu mentor ideal</a>
-    </div>
+    <main class="conteudo-detalhado">
+        <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+            <p style="color: #6d7c90; font-size: 18px;">
+                Aqui, você pode conhecer mentores de diferentes áreas, ler avaliações reais e 
+                escolher o profissional que mais se encaixa no seu perfil. Nosso objetivo é tornar 
+                o processo de aprendizado mais humano, acessível e inspirador.
+            </p>
+        </div>
 
-    
-  </div>
-</section>
+        <div class="valores-grid">
+            <div class="valor-card">
+                <h3>Missão</h3>
+                <p>Conectar pessoas a mentores que impulsionem seu crescimento e desenvolvimento contínuo através de conexões reais.</p>
+            </div>
+            <div class="valor-card">
+                <h3>Visão</h3>
+                <p>Ser a maior e mais confiável referência em mentoria online no Brasil, promovendo histórias de sucesso globais.</p>
+            </div>
+            <div class="valor-card">
+                <h3>Valores</h3>
+                <p>Pautamos nosso trabalho na empatia, ética, aprendizado constante, confiança mútua e crescimento compartilhado.</p>
+            </div>
+        </div>
+
+        <div class="cta-container">
+            <a href="categorias.html" class="botao-sobre">Encontre seu mentor ideal</a>
+        </div>
+    </main>
+
+</body>
+</html>

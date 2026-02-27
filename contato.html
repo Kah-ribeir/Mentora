@@ -1,64 +1,211 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mentora</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
+    <title>Contato | Mentora</title>
+    <style>
+        /* Base e Tipografia */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #f8faff;
+            color: #333;
+        }
 
+        /* Navbar (Padrão) */
+        .navbar {
+            background: white;
+            padding: 15px 5%;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .menu-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo-area { display: flex; align-items: center; gap: 12px; }
+        .logo-area img { width: 35px; border-radius: 6px; }
+        .logo-area h1 { font-size: 22px; color: #1a2a4e; margin: 0; }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        nav a:hover { color: #5188FF; }
+
+        /* Seção de Contato */
+        .contato {
+            padding: 80px 5%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .contato-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.04);
+            border: 1px solid rgba(81, 136, 255, 0.1);
+        }
+
+        .contato-texto h1 {
+            font-size: 36px;
+            color: #1a2a4e;
+            margin-bottom: 20px;
+        }
+
+        .contato-texto p {
+            color: #6d7c90;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .info-contato p {
+            margin: 15px 0;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .redes {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .redes a {
+            color: #5188FF;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .redes a:hover { text-decoration: underline; }
+
+        /* Formulário */
+        .form-contato {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-contato label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a2a4e;
+            margin-bottom: -12px; /* Aproxima o label do campo */
+        }
+
+        .form-contato input, 
+        .form-contato textarea {
+            padding: 15px;
+            border: 1px solid #d1d9e6;
+            border-radius: 10px;
+            font-size: 15px;
+            background: #fcfdfe;
+            transition: 0.3s;
+            outline: none;
+        }
+
+        .form-contato input:focus, 
+        .form-contato textarea:focus {
+            border-color: #5188FF;
+            box-shadow: 0 0 0 4px rgba(81, 136, 255, 0.1);
+            background: white;
+        }
+
+        .botao-contato {
+            background: #5188FF;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(81, 136, 255, 0.2);
+        }
+
+        .botao-contato:hover {
+            background: #3a6edb;
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(81, 136, 255, 0.3);
+        }
+
+        @media (max-width: 900px) {
+            .contato-container { grid-template-columns: 1fr; gap: 40px; padding: 30px; }
+            .contato { padding: 40px 5%; }
+        }
+    </style>
+</head>
 <body>
 
     <header class="navbar">
-        <div class="container menu-flex">
-
+        <div class="menu-flex">
             <div class="logo-area">
                 <img src="img/logo.jpg" alt="Logo Mentora">
                 <h1>Mentora</h1>
             </div>
-
             <nav>
                 <a href="index.html">Home</a>
                 <a href="categorias.html">Categorias</a>
                 <a href="sobre.html">Sobre</a>
-                <a href="contato.html">Contato</a>
+                <a href="contato.html" style="color: #5188FF;">Contato</a>
             </nav>
-
+        </div>
     </header>
 
-    <section class="contato">
-  <div class="contato-container">
-    <div class="contato-texto">
-      <h1>Fale Conosco</h1>
-      <p>Tem alguma dúvida, sugestão ou quer saber mais sobre o Mentora?  
-      Envie sua mensagem, e nossa equipe entrará em contato com você.</p>
+    <main class="contato">
+        <div class="contato-container">
+            <div class="contato-texto">
+                <h1>Fale Conosco</h1>
+                <p>Tem alguma dúvida ou sugestão? Envie sua mensagem e nossa equipe entrará em contato em breve.</p>
 
-      <div class="info-contato">
-        <p><strong>Email:</strong> mentora.connect25@gmail.com</p>
-        <p><strong>Telefone:</strong> (18) 97189-0589</p>
-        <p><strong>Redes Sociais:</strong></p>
-        <div class="redes">
-          <a href="https://www.instagram.com/mentora_connect?igsh=MWloYWRxNDd4Z2Zvcg==">Instagram</a>
-          <a href="#">Facebook</a>
+                <div class="info-contato">
+                    <p><strong>✉</strong> mentora.connect25@gmail.com</p>
+                    <p><strong>📞</strong> (18) 97189-0589</p>
+                    <div class="redes">
+                        <a href="https://www.instagram.com/mentora_connect?igsh=bzBjbmxjMTh2NWhh">Instagram</a>
+                        <a href="#">Facebook</a>
+                    </div>
+                </div>
+            </div>
+
+            <form class="form-contato">
+                <label for="nome">Nome Completo</label>
+                <input type="text" id="nome" placeholder="Como devemos te chamar?" required>
+
+                <label for="email">E-mail</label>
+                <input type="email" id="email" placeholder="Seu melhor e-mail" required>
+
+                <label for="assunto">Assunto</label>
+                <input type="text" id="assunto" placeholder="Sobre o que você quer falar?" required>
+
+                <label for="mensagem">Mensagem</label>
+                <textarea id="mensagem" rows="4" placeholder="Escreva sua mensagem aqui..." required></textarea>
+
+                <button type="submit" class="botao-contato">Enviar Mensagem</button>
+            </form>
         </div>
-      </div>
-    </div>
+    </main>
 
-    <form class="form-contato">
-      <label for="nome">Nome</label>
-      <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
-
-      <label for="email">E-mail</label>
-      <input type="email" id="email" name="email" placeholder="Digite seu e-mail" required>
-
-      <label for="assunto">Assunto</label>
-      <input type="text" id="assunto" name="assunto" placeholder="Assunto da mensagem" required>
-
-      <label for="mensagem">Mensagem</label>
-      <textarea id="mensagem" name="mensagem" rows="5" placeholder="Digite sua mensagem..." required></textarea>
-
-      <button type="submit" class="botao-contato">Enviar</button>
-    </form>
-  </div>
-</section>
+</body>
+</html>

@@ -6,6 +6,7 @@
   <title>Cadastrar - Mentora</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
+
 <body class="bg-gray-100 flex items-center justify-center h-screen">
 
   <div class="bg-white shadow-lg rounded-2xl w-full max-w-md p-8">
@@ -13,79 +14,115 @@
     <h2 class="text-xl font-semibold text-gray-700 mb-4 text-center">Criar nova conta</h2>
 
     <form id="cadastroForm" class="space-y-4">
+
       <div>
-        <label for="nome" class="block text-gray-600 mb-1">Nome completo</label>
-        <input type="text" id="nome" name="nome" required
+        <label class="block text-gray-600 mb-1">Nome completo</label>
+        <input type="text" id="nome" required
           class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
       </div>
 
       <div>
-        <label for="email" class="block text-gray-600 mb-1">E-mail</label>
-        <input type="email" id="email" name="email" required
+        <label class="block text-gray-600 mb-1">E-mail</label>
+        <input type="email" id="email" required
           class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
       </div>
 
       <div>
-        <label for="senha" class="block text-gray-600 mb-1">Senha</label>
-        <input type="password" id="senha" name="senha" required minlength="6"
+        <label class="block text-gray-600 mb-1">Senha</label>
+        <input type="password" id="senha" required minlength="6"
           class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
       </div>
 
       <div>
-        <label for="confirmar" class="block text-gray-600 mb-1">Confirmar senha</label>
-        <input type="password" id="confirmar" name="confirmar" required
+        <label class="block text-gray-600 mb-1">Confirmar senha</label>
+        <input type="password" id="confirmar" required
           class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
       </div>
 
-      <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition">
-        Cadastrar
+      <!-- BOTÃO CORRETO -->
+      <button type="submit"
+        class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition">
+        Salvar
       </button>
+
     </form>
 
     <p class="text-center text-gray-600 mt-6">
-      Já tem uma conta? <a href="login.html" class="text-blue-600 font-semibold hover:underline">Entrar</a>
+      Já tem uma conta? 
+      <a href="login.html" class="text-blue-600 font-semibold hover:underline">Entrar</a>
     </p>
   </div>
 
-  <script>
-    document.getElementById("cadastroForm").addEventListener("submit", function(e) {
-      e.preventDefault();
+<script type="module">
 
-      const nome = document.getElementById("nome").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const senha = document.getElementById("senha").value.trim();
-      const confirmar = document.getElementById("confirmar").value.trim();
+  // IMPORTS FIREBASE
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, collection, addDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-      // Validação de senha
-      if (senha !== confirmar) {
-        alert("As senhas não coincidem!");
-        return;
-      }
+  // 🔥 COLE AQUI SUA CONFIG REAL
+  const firebaseConfig = {
+     apiKey: "AIzaSyAcb3PE3K4TmBZVpKYW7w2g7CXFwL9US4o",
+      authDomain: "mentora-connect-d2cad.firebaseapp.com",
+      projectId: "mentora-connect-d2cad",
+      storageBucket: "mentora-connect-d2cad.firebasestorage.app",
+      messagingSenderId: "324733377105",
+      appId: "1:324733377105:web:5a63e56d6339460b16f670",
+      measurementId: "G-JGGC3S6KBL"
+  };
 
-      if (senha.length < 6) {
-        alert("A senha deve ter pelo menos 6 caracteres.");
-        return;
-      }
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
 
-      // Recupera os usuários do localStorage (ou cria lista vazia)
-      const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+  const form = document.getElementById("cadastroForm");
 
-      // Verifica se já existe o email cadastrado
-      if (usuarios.some(user => user.email === email)) {
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const nome = document.getElementById("nome").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const senha = document.getElementById("senha").value.trim();
+    const confirmar = document.getElementById("confirmar").value.trim();
+
+    // validações
+    if (senha !== confirmar) {
+      alert("As senhas não coincidem!");
+      return;
+    }
+
+    if (senha.length < 6) {
+      alert("Senha muito curta!");
+      return;
+    }
+
+    try {
+
+      // verifica se já existe
+      const q = query(collection(db, "usuarios"), where("email", "==", email));
+      const querySnapshot = await getDocs(q);
+
+      if (!querySnapshot.empty) {
         alert("E-mail já cadastrado!");
         return;
       }
 
-      // Adiciona o novo usuário
-      usuarios.push({ nome, email, senha });
-
-      // Salva no localStorage
-      localStorage.setItem("usuarios", JSON.stringify(usuarios));
+      // salva no firestore
+      await addDoc(collection(db, "usuarios"), {
+        nome: nome,
+        email: email,
+        senha: senha
+      });
 
       alert("Cadastro realizado com sucesso!");
       window.location.href = "login.html";
-    });
-  </script>
+
+    } catch (error) {
+      console.error("Erro:", error);
+      alert("Erro ao cadastrar! Veja o console (F12)");
+    }
+
+  });
+
+</script>
 
 </body>
 </html>

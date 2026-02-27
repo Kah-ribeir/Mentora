@@ -6,6 +6,7 @@
   <title>Entrar - Mentora</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
+
 <body class="bg-gray-100 flex items-center justify-center h-screen">
 
   <div class="bg-white shadow-lg rounded-2xl w-full max-w-md p-8">
@@ -14,22 +15,23 @@
 
     <form id="loginForm" class="space-y-4">
       <div>
-        <label for="email" class="block text-gray-600 mb-1">E-mail</label>
-        <input type="email" id="email" name="email" required
-          class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <label class="block text-gray-600 mb-1">E-mail</label>
+        <input type="email" id="email" required
+          class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500">
       </div>
 
       <div>
-        <label for="senha" class="block text-gray-600 mb-1">Senha</label>
-        <input type="password" id="senha" name="senha" required
-          class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <label class="block text-gray-600 mb-1">Senha</label>
+        <input type="password" id="senha" required
+          class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500">
       </div>
 
       <div class="flex justify-end">
         <a href="#" class="text-sm text-blue-600 hover:underline">Esqueci minha senha</a>
       </div>
 
-      <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition">
+      <button type="submit"
+        class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition">
         Entrar
       </button>
     </form>
@@ -40,38 +42,109 @@
       <hr class="flex-1 border-gray-300">
     </div>
 
-    <button class="w-full flex items-center justify-center gap-2 border py-3 rounded-lg hover:bg-gray-50 transition">
-      <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="w-5 h-5">
+    <!-- BOTÃO GOOGLE -->
+    <button id="googleLogin"
+      class="w-full flex items-center justify-center gap-2 border py-3 rounded-lg hover:bg-gray-50 transition">
+      <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-5 h-5">
       Entrar com Google
     </button>
 
     <p class="text-center text-gray-600 mt-6">
-      Não tem conta? <a href="cadastrar.html" class="text-blue-600 font-semibold hover:underline">Cadastre-se</a>
+      Não tem conta?
+      <a href="cadastrar.html" class="text-blue-600 font-semibold hover:underline">Cadastre-se</a>
     </p>
   </div>
 
-  <script>
-    document.getElementById("loginForm").addEventListener("submit", function(e) {
-      e.preventDefault();
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-      const email = document.getElementById("email").value.trim();
-      const senha = document.getElementById("senha").value.trim();
+const firebaseConfig = {
+   apiKey: "AIzaSyAcb3PE3K4TmBZVpKYW7w2g7CXFwL9US4o",
+      authDomain: "mentora-connect-d2cad.firebaseapp.com",
+      projectId: "mentora-connect-d2cad",
+      storageBucket: "mentora-connect-d2cad.firebasestorage.app",
+      messagingSenderId: "324733377105",
+      appId: "1:324733377105:web:5a63e56d6339460b16f670",
+      measurementId: "G-JGGC3S6KBL"
+};
 
-      // Recupera usuários salvos no localStorage
-      const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 
-      // Verifica se o usuário existe e a senha confere
-      const usuarioValido = usuarios.find(user => user.email === email && user.senha === senha);
+// =======================
+// 🔐 LOGIN COM EMAIL
+// =======================
+document.getElementById("loginForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
 
-      if (usuarioValido) {
-        alert("Login realizado com sucesso!");
-        localStorage.setItem("usuarioLogado", JSON.stringify(usuarioValido)); // salva o login atual
-        window.location.href = "index.html"; // redireciona
-      } else {
-        alert("E-mail ou senha incorretos!");
+  const email = document.getElementById("email").value.trim();
+  const senha = document.getElementById("senha").value.trim();
+
+  try {
+    // 🔍 Busca no Firestore
+    const q = query(collection(db, "usuarios"), where("email", "==", email));
+    const querySnapshot = await getDocs(q);
+
+    if (querySnapshot.empty) {
+      alert("Usuário não encontrado!");
+      return;
+    }
+
+    let usuarioValido = null;
+
+    querySnapshot.forEach((doc) => {
+      const data = doc.data();
+
+      if (data.senha === senha) {
+        usuarioValido = data;
       }
     });
-  </script>
+
+    if (!usuarioValido) {
+      alert("Senha incorreta!");
+      return;
+    }
+
+    // 💾 salva sessão
+    localStorage.setItem("usuarioLogado", JSON.stringify({
+      nome: usuarioValido.nome,
+      email: usuarioValido.email
+    }));
+
+    alert("Login realizado com sucesso!");
+    window.location.href = "index.html";
+
+  } catch (error) {
+    console.error("Erro no login:", error);
+    alert("Erro ao fazer login!");
+  }
+});
+
+// =======================
+// 🔵 LOGIN GOOGLE
+// =======================
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+document.getElementById("googleLogin").addEventListener("click", async () => {
+  try {
+    const result = await signInWithPopup(auth, provider);
+    const user = result.user;
+
+    localStorage.setItem("usuarioLogado", JSON.stringify({
+      nome: user.displayName,
+      email: user.email,
+      foto: user.photoURL
+    }));
+
+    window.location.href = "index.html";
+  } catch (error) {
+    alert(error.code);
+  }
+});
+</script>
 
 </body>
 </html>

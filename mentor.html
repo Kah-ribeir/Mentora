@@ -4,14 +4,200 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mentora - Detalhes da Mentora</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>Mentora - Detalhes do Mentor</title>
+  <style>
+    /* Base e Tipografia */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #f8faff;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Navbar (Padrão) */
+    .navbar {
+      background: white;
+      padding: 15px 5%;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .menu-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo-area { display: flex; align-items: center; gap: 12px; }
+    .logo-area img { width: 35px; border-radius: 6px; }
+    .logo-area h1 { font-size: 22px; color: #1a2a4e; margin: 0; }
+
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #666;
+      font-weight: 500;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+    nav a:hover { color: #5188FF; }
+
+    .btn-login {
+      background: #5188FF;
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* Container Principal */
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    /* Card de Informações do Mentor */
+    .mentor-header-card {
+      background: white;
+      border-radius: 24px;
+      padding: 40px;
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.04);
+      border: 1px solid rgba(81, 136, 255, 0.1);
+    }
+
+    .mentor-img {
+      width: 250px;
+      height: 250px;
+      object-fit: contain;
+      border-radius: 20px;
+      background: #fcfdfe;
+      padding: 10px;
+      border: 1px solid #f0f4ff;
+    }
+
+    .mentor-dados h2 {
+      font-size: 32px;
+      color: #1a2a4e;
+      margin: 0 0 10px 0;
+    }
+
+    .especialidade {
+      font-size: 18px;
+      color: #5188FF;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .avaliacao { color: #f1c40f; font-weight: bold; margin-bottom: 10px; }
+    .preco { font-size: 20px; font-weight: 700; color: #2c3e50; margin-bottom: 20px; }
+
+    .tags { display: flex; gap: 10px; margin-bottom: 25px; flex-wrap: wrap; }
+    .tags span {
+      background: #eef4ff;
+      color: #5188FF;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .btn-agendar {
+      background: #5188FF;
+      color: white;
+      border: none;
+      padding: 15px 35px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 10px 20px rgba(81, 136, 255, 0.2);
+    }
+
+    .btn-agendar:hover {
+      background: #3a6edb;
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px rgba(81, 136, 255, 0.3);
+    }
+
+    /* Seções de Texto */
+    .secao-detalhe {
+      margin-top: 50px;
+    }
+
+    .secao-detalhe h3 {
+      font-size: 24px;
+      color: #1a2a4e;
+      border-bottom: 2px solid #5188FF;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .descricao-p {
+      font-size: 17px;
+      color: #5c6b89;
+      text-align: justify;
+    }
+
+    /* Depoimentos Modernos */
+    .depoimentos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .depoimento-card {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      border-left: 5px solid #5188FF;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+    }
+
+    .depoimento-card p {
+      font-style: italic;
+      color: #4a5568;
+      margin-bottom: 10px;
+    }
+
+    .depoimento-card span {
+      font-weight: 700;
+      color: #1a2a4e;
+      font-size: 14px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 40px;
+      background: #1a2a4e;
+      color: white;
+      margin-top: 80px;
+    }
+
+    @media (max-width: 850px) {
+      .mentor-header-card { flex-direction: column; text-align: center; }
+      .tags { justify-content: center; }
+      .depoimentos-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 
 <body>
 
   <header class="navbar">
-    <div class="container menu-flex">
+    <div class="menu-flex">
       <div class="logo-area">
         <img src="img/logo.jpg" alt="Logo Mentora">
         <h1>Mentora</h1>
@@ -22,58 +208,59 @@
         <a href="sobre.html">Sobre</a>
         <a href="contato.html">Contato</a>
       </nav>
-      <button class="btn" onclick="window.location.href='login.html'">Entrar</button>
+      
     </div>
   </header>
 
-  <section class="container mentor-info">
+  <main class="container">
+    <section class="mentor-header-card">
+      <img src="img/consultoria.jpg" alt="Logo Bertolacci & Ferceli" class="mentor-img">
 
-    <img src="img/consultoria.jpg" alt="Foto da mentora Maria Silva" class="mentor-img">
+      <div class="mentor-dados">
+        <h2>Bertolacci & Ferceli Consultoria</h2>
+        <p class="especialidade">Gestão Estratégica</p>
+        <p class="avaliacao">⭐⭐⭐⭐☆ (4.5)</p>
+        <p class="preco">R$150 <small>/ sessão</small></p>
 
-    <div class="mentor-dados">
-      <h2>Bertolacci & Ferceli Consultoria</h2>
-      <p class="especialidade">Gestão Estratégica</p>
-      <p class="avaliacao">⭐⭐⭐⭐☆ (4.5)</p>
-      <p class="preco">R$150 / sessão</p>
+        <div class="tags">
+          <span>Carreira</span>
+          <span>Desenvolvimento Pessoal</span>
+          <span>Empregabilidade</span>
+        </div>
 
-      <div class="tags">
-        <span>Carreira</span>
-        <span>Desenvolvimento Pessoal</span>
-        <span>Empregabilidade</span>
+        <button class="btn-agendar" onclick="window.location.href='agendar.html'">Agendar Mentoria</button>
       </div>
+    </section>
 
-      <button class="btn-card" onclick="window.location.href='agendar.html'">Agendar Mentoria</button>
-    </div>
+    <section class="secao-detalhe">
+      <h3>Sobre</h3>
+      <p class="descricao-p">
+        Oferecemos consultoria personalizada para empresas que desejam crescer de forma estruturada, sustentável e competitiva no mercado. 
+        Atuamos no desenvolvimento de estratégias empresariais, planejamento organizacional e otimização de processos, auxiliando nossos 
+        clientes na tomada de decisões assertivas e no alcance de resultados concretos. Com uma abordagem analítica e foco em desempenho, 
+        trabalhamos lado a lado com cada organização para identificar oportunidades, reduzir riscos e fortalecer sua posição no mercado.
+      </p>
+    </section>
 
-  </section>
+    <section class="secao-detalhe">
+      <h3>Depoimentos de Clientes</h3>
+      <div class="depoimentos-grid">
+        <div class="depoimento-card">
+          <p>"A Bertolacci & Ferceli me ajudou a organizar minha vida profissional e conseguir um novo emprego!"</p>
+          <span>Juliana Andrade</span>
+        </div>
 
-  <section class="container descricao">
-    <h3>Sobre</h3>
-    <p>personalizadas para empresas que desejam crescer de forma estruturada, sustentável e competitiva no mercado.
-      Atuamos no desenvolvimento de estratégias empresariais, planejamento organizacional e otimização de processos,
-      auxiliando nossos clientes na tomada de decisões assertivas e no alcance de resultados concretos.
-      Com uma abordagem analítica e foco em desempenho, trabalhamos lado a lado com cada organização para identificar
-      oportunidades, reduzir riscos e fortalecer sua posição no mercado.</p>
-  </section>
-
-  <section class="container depoimentos">
-    <h3>Depoimentos de Clientes</h3>
-
-    <div class="depoimento">
-      <p>"A Bertolacci & Ferceli  me ajudou a organizar minha vida profissional e conseguir um novo emprego!"</p>
-      <span>- Juliana Andrade</span>
-    </div>
-
-    <div class="depoimento">
-      <p>"Com as mentorias, ganhei mais confiança nas entrevistas. Recomendo demais!"</p>
-      <span>- Pedro Lima</span>
-    </div>
-  </section>
+        <div class="depoimento-card">
+          <p>"Com as mentorias, ganhei mais confiança nas entrevistas. Recomendo demais!"</p>
+          <span>Pedro Lima</span>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer class="footer">
-    <p>© 2025 Mentora - Todos os direitos reservados.</p>
+    <p>© 2026 Mentora - Todos os direitos reservados.</p>
   </footer>
 
 </body>
-
 </html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Meu Perfil</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body style="background:#f5f5f5; font-family:Arial;">
+
+  <div style="
+    max-width:400px;
+    margin:80px auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    text-align:center;
+  ">
+
+    <h1 style="margin-bottom:20px;">Meu Perfil</h1>
+
+    <img id="foto"
+      style="width:120px; height:120px; border-radius:50%; object-fit:cover; margin-bottom:15px;">
+
+    <h2 id="saudacao" style="color:#5188FF;"></h2>
+
+    <h3 id="nome"></h3>
+    <p id="email" style="color:gray;"></p>
+
+    <p id="tipoConta" style="font-size:14px; margin-top:10px;"></p>
+
+    <button onclick="logout()" class="btn" style="margin-top:20px;">
+      Sair
+    </button>
+
+    <!-- BOTÃO VOLTAR -->
+    <button onclick="voltar()" class="btn" style="margin-top:10px; background:#ddd; color:#333;">
+      Voltar
+    </button>
+
+  </div>
+
+  <script>
+    const usuario = JSON.parse(localStorage.getItem("usuarioLogado"));
+
+    // 🔒 Proteção
+    if (!usuario) {
+      alert("Você precisa estar logado!");
+      window.location.href = "login.html";
+    }
+
+    // 👤 Nome e email
+    document.getElementById("nome").innerText = usuario.nome || "Usuário";
+    document.getElementById("email").innerText = usuario.email;
+
+    // 💙 Saudação
+    const primeiroNome = usuario.nome ? usuario.nome.split(" ")[0] : "Usuário";
+    document.getElementById("saudacao").innerText = `Olá, ${primeiroNome} 💙`;
+
+    // 🖼️ Foto
+    const foto = document.getElementById("foto");
+
+    if (usuario.foto) {
+      foto.src = usuario.foto; // Google
+    } else {
+      foto.src = "img/user.png"; // padrão
+    }
+
+    // 🔍 Tipo de conta
+    if (usuario.foto) {
+      document.getElementById("tipoConta").innerText = "Conta Google";
+    } else {
+      document.getElementById("tipoConta").innerText = "Conta cadastrada no sistema";
+    }
+
+    // 🚪 Logout
+    function logout() {
+      localStorage.removeItem("usuarioLogado");
+      window.location.href = "index.html";
+    }
+
+    // ⬅️ Voltar (modo inteligente)
+    function voltar() {
+      window.history.back();
+    }
+  </script>
+
+</body>
+</html>

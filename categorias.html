@@ -4,15 +4,149 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mentora</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>Categorias | Mentora</title>
+    <style>
+        /* Base e Tipografia */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #f8faff;
+            color: #333;
+        }
+
+        /* Navbar Refinada */
+        .navbar {
+            background: white;
+            padding: 15px 5%;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .menu-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-area img {
+            width: 35px;
+            height: 35px;
+            border-radius: 6px;
+        }
+
+        .logo-area h1 {
+            font-size: 22px;
+            margin: 0;
+            color: #1a2a4e;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #5188FF;
+        }
+
+        /* Seção de Título */
+        .categorias {
+            text-align: center;
+            padding: 80px 20px 40px;
+        }
+
+        .categorias h2 {
+            font-size: 34px;
+            color: #1a2a4e;
+            margin-bottom: 10px;
+        }
+
+        .categorias p {
+            color: #6d7c90;
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 50px;
+        }
+
+        /* Container de Cards (Grid) */
+        .categorias-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto 100px;
+            padding: 0 20px;
+        }
+
+        /* Estilização do Card */
+        .categoria-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            border: 1px solid rgba(0,0,0,0.02);
+            transition: all 0.4s ease;
+        }
+
+        .categoria-card a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        /* Padronização das Imagens */
+        .categoria-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover; /* Mantém a proporção sem distorcer */
+            transition: transform 0.5s ease;
+        }
+
+        .categoria-card h3 {
+            padding: 25px;
+            margin: 0;
+            font-size: 20px;
+            color: #1a2a4e;
+            text-align: center;
+        }
+
+        /* Efeitos ao passar o mouse */
+        .categoria-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(81, 136, 255, 0.15);
+            border-color: #5188FF;
+        }
+
+        .categoria-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .categorias h2 { font-size: 28px; }
+            .menu-flex { flex-direction: column; gap: 15px; }
+        }
+    </style>
 </head>
 
 <body>
 
     <header class="navbar">
-        <div class="container menu-flex">
-
+        <div class="menu-flex">
             <div class="logo-area">
                 <img src="img/logo.jpg" alt="Logo Mentora">
                 <h1>Mentora</h1>
@@ -20,11 +154,11 @@
 
             <nav>
                 <a href="index.html">Home</a>
-                <a href="categorias.html">Categorias</a>
+                <a href="categorias.html" style="color: #5188FF;">Categorias</a>
                 <a href="sobre.html">Sobre</a>
                 <a href="contato.html">Contato</a>
             </nav>
-
+        </div>
     </header>
 
 
@@ -33,35 +167,33 @@
         <p>Escolha a categoria que mais combina com seus objetivos e encontre mentores especializados.</p>
 
         <div class="categorias-container">
+            
             <div class="categoria-card">
-                <a href="https://www.totvs.com/blog/gestao-para-recursos-humanos/desenvolvimento-profissional-e-pessoal/">
-                <img src="https://ibrabr.com.br/wp-content/uploads/2024/03/67fc76_740143773d1b4f6cb3ce1968b6b96ff4mv2.png"
-                    alt="Desenvolvimento Profissional">
-                <h3>Desenvolvimento Profissional</h3>
-            </a>
+                <a href="#">
+                    <img src="https://ibrabr.com.br/wp-content/uploads/2024/03/67fc76_740143773d1b4f6cb3ce1968b6b96ff4mv2.png"
+                        alt="Desenvolvimento Profissional">
+                    <h3>Desenvolvimento Profissional</h3>
+                </a>
             </div>
 
             <div class="categoria-card">
-                <a href="https://www.hostgator.com.br/blog/entrevista-de-emprego-dicas/?gad_source=1&gad_campaignid=22134387764&gbraid=0AAAAAD5rgDZVOtha2IEckHvPxGYeRLIt3&gclid=Cj0KCQiAyvHLBhDlARIsAHxl6xpo6AE-XlIaMV0ECVXZRHsXbRktAK7pl3RZqNsR-lildg3be34DplAaArOnEALw_wcB">
-                <img src="https://sebrae.com.br/Sebrae/Portal%20Sebrae/UFs/AP/Imagens/03%20formas%20diferentes%20de%20obter%20informa%C3%A7%C3%B5es%20em%20uma%20entrevista%20de%20emprego.png"
-                    alt="Entrevistas de Emprego">
-                <h3>Entrevistas de Emprego</h3>
-            </a>
+                <a href="#">
+                    <img src="https://sebrae.com.br/Sebrae/Portal%20Sebrae/UFs/AP/Imagens/03%20formas%20diferentes%20de%20obter%20informa%C3%A7%C3%B5es%20em%20uma%20entrevista%20de%20emprego.png"
+                        alt="Entrevistas de Emprego">
+                    <h3>Entrevistas de Emprego</h3>
+                </a>
             </div>
 
             <div class="categoria-card">
-                <a href="https://novaescola.org.br/conteudo/21826/boa-gestao-do-tempo-para-melhores-aulas-e-mais-saude-mental?gad_source=1&gad_campaignid=1918703488&gbraid=0AAAAADRpNJzuKRuv9TfxsO_EL9I4DiJ6F&gclid=Cj0KCQiAyvHLBhDlARIsAHxl6xrF9X0rgR1_6GywSZoGLjs69u9ALhc8lzesPrmrnBRCpCnYHG8DHKUaArpYEALw_wcB">
-                <img src="https://uolhost.uol.com.br/blog/wp-content/uploads/2021/06/Design-sem-nome-26.png"
-                    alt="Gestão de Tempo">
-                <h3>Gestão de Tempo</h3>
-            </a>
+                <a href="#">
+                    <img src="https://uolhost.uol.com.br/blog/wp-content/uploads/2021/06/Design-sem-nome-26.png"
+                        alt="Gestão de Tempo">
+                    <h3>Gestão de Tempo</h3>
+                </a>
             </div>
 
-      
         </div>
     </section>
 
-
 </body>
-
 </html>
